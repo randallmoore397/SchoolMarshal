@@ -1,0 +1,62 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: report-cards -->
+<div id="p-rc" class="panel">
+      <div class="phead">
+        <div><div class="ph-t">Report Cards</div><div class="ph-s">Upload, manage, and verify digitized student report cards</div></div>
+        <div class="ph-actions"><button class="btn btn-primary btn-sm">📤 Upload Report Card</button></div>
+      </div>
+      <div class="g2" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px;"><span class="ct-pill">📸</span> Quick Upload</div>
+          <div class="fi" style="margin-bottom:12px;"><label>Student ID</label><input type="text" placeholder="e.g. LR-2024-00841" style="font-family:'JetBrains Mono',monospace;"></div>
+          <div class="rc2">
+            <div class="upz" id="rcf"><input type="file" accept="image/*" onchange="rcPrev(this,'front')"><div class="upz-ic">📸</div><div class="upz-title">Front Side</div><div class="upz-sub">Tap or drag</div></div>
+            <div class="upz" id="rcb"><input type="file" accept="image/*" onchange="rcPrev(this,'back')"><div class="upz-ic">📸</div><div class="upz-title">Back Side</div><div class="upz-sub">Tap or drag</div></div>
+          </div>
+          <div id="rc-prev" style="display:none;margin-top:11px;" class="rc2">
+            <div class="rcslot"><div class="rclbl">Front</div><img id="rci-front" style="width:100%;height:150px;object-fit:cover;display:block;"></div>
+            <div class="rcslot"><div class="rclbl">Back</div><img id="rci-back" style="width:100%;height:150px;object-fit:cover;display:block;"></div>
+          </div>
+          <div style="margin-top:12px;display:flex;gap:8px;">
+            <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="showToast('Uploaded and queued for verification.','ok')">Submit & Verify</button>
+            <button class="btn btn-outline">Clear</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px;"><span class="ct-pill">📊</span> Upload Statistics</div>
+          <div style="background:var(--em-pale);border:1.5px solid rgba(16,185,129,0.2);border-radius:var(--r2);padding:16px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;">
+            <div><div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--em-2)">Total Uploaded · Term 2</div><div style="font-size:30px;font-weight:800;color:var(--t1);letter-spacing:-1px;margin-top:3px;">12,840</div></div>
+            <span style="font-size:30px;">📄</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+            <div style="background:var(--green-bg);border:1.5px solid var(--green-b);border-radius:var(--r);padding:12px;text-align:center;"><div style="font-size:20px;font-weight:800;color:var(--green);">11,203</div><div style="font-size:10px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.8px;margin-top:2px;">Verified</div></div>
+            <div style="background:var(--amber-bg);border:1.5px solid var(--amber-b);border-radius:var(--r);padding:12px;text-align:center;"><div style="font-size:20px;font-weight:800;color:var(--amber);">1,520</div><div style="font-size:10px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.8px;margin-top:2px;">Pending</div></div>
+            <div style="background:var(--red-bg);border:1.5px solid var(--red-b);border-radius:var(--r);padding:12px;text-align:center;"><div style="font-size:20px;font-weight:800;color:var(--red);">117</div><div style="font-size:10px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.8px;margin-top:2px;">Flagged</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-hd"><div class="card-title"><span class="ct-pill">📋</span> Recent Uploads</div><button class="btn btn-outline btn-xs">View All</button></div>
+        <div class="tw">
+          <table>
+            <thead><tr><th>Student</th><th>ID</th><th>School</th><th>Term</th><th>By</th><th>Date</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>Martha J. Wolo</td><td><span class="chip-id">LR-2024-00841</span></td><td>C.D.B. King Elementary</td><td>Term 2, 2024</td><td>Ms. Peabody</td><td>Mar 15</td><td><span class="chip-ok">✅ Verified</span></td><td><button class="btn btn-outline btn-xs">View</button></td></tr>
+              <tr><td>Emmanuel K. Boakai</td><td><span class="chip-id">LR-2024-00842</span></td><td>Nimba County High</td><td>Term 2, 2024</td><td>Mr. Tarpeh</td><td>Mar 10</td><td><span class="chip-flag">⚠️ Flagged</span></td><td><button class="btn btn-red btn-xs">Review</button></td></tr>
+              <tr><td>Grace T. Sumo</td><td><span class="chip-id">LR-2023-00440</span></td><td>Lofa Central High</td><td>Term 1, 2025</td><td>Mr. Flomo</td><td>Mar 12</td><td><span class="chip-pend">⏳ Pending</span></td><td><button class="btn btn-outline btn-xs">Review</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>

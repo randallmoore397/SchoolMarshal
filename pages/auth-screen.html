@@ -1,0 +1,248 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Auth Screen: Login + Register -->
+<div id="auth-screen">
+
+  <!-- Left decorative panel -->
+  <div class="auth-left">
+    <div class="auth-grid-overlay"></div>
+
+    <div class="auth-logo-row">
+      <div class="auth-logo-box">🎓</div>
+      <div>
+        <div class="auth-app-name">SchoolMarshal</div>
+        <div class="auth-app-sub">Liberia · MOE</div>
+      </div>
+    </div>
+
+    <div class="auth-headline">
+      Securing Liberia's<br><span>Education Records</span>
+    </div>
+    <div class="auth-desc">
+      The official Ministry of Education platform for managing county and district-level educational records, student verification, compliance monitoring, and fraud prevention across all 15 counties.
+    </div>
+
+    <div class="auth-features">
+      <div class="auth-feat">
+        <div class="auth-feat-dot">🔍</div>
+        <div class="auth-feat-text">Source-of-truth student verification</div>
+      </div>
+      <div class="auth-feat">
+        <div class="auth-feat-dot">🚨</div>
+        <div class="auth-feat-text">Real-time fraud detection & alerts</div>
+      </div>
+      <div class="auth-feat">
+        <div class="auth-feat-dot">📄</div>
+        <div class="auth-feat-text">Digitized report card management</div>
+      </div>
+      <div class="auth-feat">
+        <div class="auth-feat-dot">✅</div>
+        <div class="auth-feat-text">Compliance monitoring across all districts</div>
+      </div>
+      <div class="auth-feat">
+        <div class="auth-feat-dot">🔐</div>
+        <div class="auth-feat-text">Role-based access control by administrative level</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+
+      <!-- Auth tabs -->
+      <div class="auth-tabs">
+        <div class="auth-tab on" id="atab-login" onclick="switchAuthTab('login')">Sign In</div>
+        <div class="auth-tab" id="atab-register" onclick="switchAuthTab('register')">Create Account</div>
+      </div>
+
+      <!-- ─── LOGIN FORM ─── -->
+      <div id="auth-login">
+        <div class="auth-form-title">Welcome back</div>
+        <div class="auth-form-sub">Sign in to your SchoolMarshal account to continue.</div>
+
+        <div class="auth-err" id="login-err">
+          <span>❌</span><span id="login-err-msg">Invalid credentials. Please try again.</span>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+          <div class="fi">
+            <label>Email Address</label>
+            <div class="auth-input-group">
+              <span class="auth-input-ic">✉️</span>
+              <input type="email" id="login-email" placeholder="your@moe.gov.lr" autocomplete="email">
+            </div>
+          </div>
+          <div class="fi">
+            <label>Password</label>
+            <div class="auth-input-group">
+              <span class="auth-input-ic">🔑</span>
+              <input type="password" id="login-pw" placeholder="Enter your password" autocomplete="current-password">
+              <span class="auth-pw-toggle" onclick="togglePw('login-pw',this)">👁</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <span class="auth-link" style="font-size:12.5px;">Forgot password?</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;justify-content:center;height:42px;font-size:14px;" onclick="doLogin()">
+          Sign In →
+        </button>
+
+        <div class="auth-div"></div>
+
+        <!-- Demo accounts -->
+        <div style="margin-bottom:8px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--t4);margin-bottom:10px;">Demo Accounts — Click to auto-fill</div>
+          <div style="display:flex;flex-direction:column;gap:6px;" id="demo-accounts"></div>
+        </div>
+
+        <div class="auth-footer-text">
+          Don't have an account? <span class="auth-link" onclick="switchAuthTab('register')">Create one</span>
+        </div>
+      </div>
+
+      <!-- ─── REGISTER FORM ─── -->
+      <div id="auth-register" style="display:none;">
+        <div class="auth-form-title">Create Account</div>
+        <div class="auth-form-sub">Registration is open for <strong>County</strong> and <strong>District</strong> Education Officers only.</div>
+
+        <div class="auth-note-restricted">
+          <span>⚠️</span>
+          <div><strong>Restricted Registration:</strong> Only County Education Officers (CEO) and District Education Officers (DEO) may self-register. Principal and Teacher accounts must be created by an authorized CEO or DEO.</div>
+        </div>
+
+        <div class="auth-err" id="reg-err">
+          <span>❌</span><span id="reg-err-msg">Please fill in all required fields.</span>
+        </div>
+
+        <!-- Role selection -->
+        <div style="margin-bottom:16px;">
+          <label style="display:block;margin-bottom:8px;">Select Your Role</label>
+          <div class="role-grid" id="role-grid">
+            <div class="role-card sel" data-role="ceo" onclick="selectRole('ceo',this)">
+              <div class="role-emoji">🏛</div>
+              <div class="role-name">County CEO</div>
+              <div class="role-scope">County-wide access</div>
+            </div>
+            <div class="role-card" data-role="deo" onclick="selectRole('deo',this)">
+              <div class="role-emoji">🏢</div>
+              <div class="role-name">District DEO</div>
+              <div class="role-scope">District-level access</div>
+            </div>
+            <div class="role-card disabled" data-role="principal">
+              <div class="role-emoji">🏫</div>
+              <div class="role-name">Principal</div>
+              <div class="role-scope">Assigned by CEO/DEO</div>
+            </div>
+            <div class="role-card disabled" data-role="teacher">
+              <div class="role-emoji">👩‍🏫</div>
+              <div class="role-name">Teacher</div>
+              <div class="role-scope">Assigned by Principal</div>
+            </div>
+          </div>
+          <div class="auth-note">
+            <span>ℹ️</span>
+            <div>You are registering as a <strong id="selected-role-label">County Education Officer</strong>. Your account will require admin approval before activation.</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+          <div class="fg">
+            <div class="fi"><label>First Name</label><input type="text" id="reg-fname" placeholder="First name"></div>
+            <div class="fi"><label>Last Name</label><input type="text" id="reg-lname" placeholder="Last name"></div>
+          </div>
+
+          <div class="fi">
+            <label>Official Email</label>
+            <div class="auth-input-group">
+              <span class="auth-input-ic">✉️</span>
+              <input type="email" id="reg-email" placeholder="your@moe.gov.lr">
+            </div>
+          </div>
+
+          <div class="fi">
+            <label>Phone Number</label>
+            <div class="auth-input-group">
+              <span class="auth-input-ic">📱</span>
+              <input type="tel" id="reg-phone" placeholder="+231 77X XXX XXX">
+            </div>
+          </div>
+
+          <!-- County field (always shown) -->
+          <div class="fi">
+            <label>Assigned County</label>
+            <select id="reg-county">
+              <option value="">— Select County —</option>
+              <option>Montserrado</option><option>Nimba</option><option>Bong</option>
+              <option>Lofa</option><option>Margibi</option><option>Grand Bassa</option>
+              <option>Grand Cape Mount</option><option>Grand Gedeh</option><option>Grand Kru</option>
+              <option>Maryland</option><option>Gbarpolu</option><option>Bomi</option>
+              <option>River Gee</option><option>River Cess</option><option>Sinoe</option>
+            </select>
+          </div>
+
+          <!-- District field (DEO only) -->
+          <div class="fi" id="reg-district-wrap" style="display:none;">
+            <label>Assigned District</label>
+            <input type="text" id="reg-district" placeholder="e.g. Ganta District">
+          </div>
+
+          <!-- Staff ID -->
+          <div class="fi">
+            <label>MOE Staff ID</label>
+            <div class="auth-input-group">
+              <span class="auth-input-ic">🪪</span>
+              <input type="text" id="reg-staffid" placeholder="e.g. CEO-MO-0024" style="font-family:'JetBrains Mono',monospace;">
+            </div>
+          </div>
+
+          <div class="fi">
+            <label>Password</label>
+            <div class="auth-input-group">
+              <span class="auth-input-ic">🔑</span>
+              <input type="password" id="reg-pw" placeholder="Min. 8 characters">
+              <span class="auth-pw-toggle" onclick="togglePw('reg-pw',this)">👁</span>
+            </div>
+          </div>
+          <div class="fi">
+            <label>Confirm Password</label>
+            <div class="auth-input-group">
+              <span class="auth-input-ic">🔑</span>
+              <input type="password" id="reg-pw2" placeholder="Repeat password">
+              <span class="auth-pw-toggle" onclick="togglePw('reg-pw2',this)">👁</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%;justify-content:center;height:42px;font-size:14px;" onclick="doRegister()">
+          Create Account →
+        </button>
+
+        <div class="auth-footer-text">
+          Already have an account? <span class="auth-link" onclick="switchAuthTab('login')">Sign in</span>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;padding-top:18px;border-top:1px solid var(--border);text-align:center;">
+        <div style="font-size:11px;color:var(--t5);line-height:1.7;">
+          SchoolMarshal is the official system of the<br>
+          <strong style="color:var(--t4);">Ministry of Education, Republic of Liberia</strong><br>
+          Unauthorized access is prohibited and may be prosecuted.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

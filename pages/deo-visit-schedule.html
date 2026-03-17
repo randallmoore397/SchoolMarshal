@@ -1,0 +1,98 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: deo-visit-schedule -->
+<div id="p-deo-schedule" class="panel">
+      <div class="phead">
+        <div>
+          <div class="ph-t">School Visit Schedule</div>
+          <div class="ph-s">Planned and completed visits — Ganta District · March 2025</div>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-outline btn-sm">‹ Feb</button>
+          <span style="font-size:14px;font-weight:700;color:var(--t1);padding:0 10px;">March 2025</span>
+          <button class="btn btn-outline btn-sm">Apr ›</button>
+          <button class="btn btn-primary btn-sm" onclick="openM('m-add-visit')">➕ Schedule Visit</button>
+        </div>
+      </div>
+
+      <div class="g2" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px;"><span class="ct-pill">📅</span> March 2025 Calendar</div>
+          <div id="visit-calendar" style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">
+            <div style="text-align:center;font-size:10.5px;font-weight:700;color:var(--t4);padding:6px 0;">Sun</div>
+            <div style="text-align:center;font-size:10.5px;font-weight:700;color:var(--t4);padding:6px 0;">Mon</div>
+            <div style="text-align:center;font-size:10.5px;font-weight:700;color:var(--t4);padding:6px 0;">Tue</div>
+            <div style="text-align:center;font-size:10.5px;font-weight:700;color:var(--t4);padding:6px 0;">Wed</div>
+            <div style="text-align:center;font-size:10.5px;font-weight:700;color:var(--t4);padding:6px 0;">Thu</div>
+            <div style="text-align:center;font-size:10.5px;font-weight:700;color:var(--t4);padding:6px 0;">Fri</div>
+            <div style="text-align:center;font-size:10.5px;font-weight:700;color:var(--t4);padding:6px 0;">Sat</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px;"><span class="ct-pill">🗓</span> Upcoming Visits</div>
+          <div style="display:flex;flex-direction:column;gap:8px;" id="upcoming-visits">
+            <div style="display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--em-pale);border:1.5px solid rgba(16,185,129,.2);border-radius:var(--r2);">
+              <div style="background:var(--em);color:#fff;border-radius:8px;padding:6px 8px;text-align:center;flex-shrink:0;min-width:42px;">
+                <div style="font-size:11px;font-weight:700;">MAR</div>
+                <div style="font-size:18px;font-weight:800;line-height:1;">18</div>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:13.5px;font-weight:700;color:var(--t1);">Nimba County High School</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:2px;">📍 Ganta · 9:00 AM – 2:00 PM</div>
+                <div style="margin-top:6px;display:flex;gap:6px;"><span class="badge bem">Scheduled</span><span class="badge bn">Infrastructure + Teaching</span></div>
+              </div>
+              <button class="btn btn-outline btn-xs">Edit</button>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--blue-bg);border:1.5px solid var(--blue-b);border-radius:var(--r2);">
+              <div style="background:var(--blue);color:#fff;border-radius:8px;padding:6px 8px;text-align:center;flex-shrink:0;min-width:42px;">
+                <div style="font-size:11px;font-weight:700;">MAR</div>
+                <div style="font-size:18px;font-weight:800;line-height:1;">24</div>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:13.5px;font-weight:700;color:var(--t1);">Zoe Town Primary School</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:2px;">📍 Zoe Town · 10:00 AM – 1:00 PM</div>
+                <div style="margin-top:6px;display:flex;gap:6px;"><span class="badge bb">Scheduled</span><span class="badge bn">Follow-up Visit</span></div>
+              </div>
+              <button class="btn btn-outline btn-xs">Edit</button>
+            </div>
+            <div style="display:flex;gap:12px;align-items:flex-start;padding:12px;background:var(--amber-bg);border:1.5px solid var(--amber-b);border-radius:var(--r2);">
+              <div style="background:var(--amber);color:#fff;border-radius:8px;padding:6px 8px;text-align:center;flex-shrink:0;min-width:42px;">
+                <div style="font-size:11px;font-weight:700;">MAR</div>
+                <div style="font-size:18px;font-weight:800;line-height:1;">28</div>
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:13.5px;font-weight:700;color:var(--t1);">Saclepea Secondary School</div>
+                <div style="font-size:12px;color:var(--t3);margin-top:2px;">📍 Saclepea · 8:30 AM – 12:00 PM</div>
+                <div style="margin-top:6px;display:flex;gap:6px;"><span class="badge ba">Pending Confirm</span><span class="badge bn">Full Inspection</span></div>
+              </div>
+              <button class="btn btn-outline btn-xs">Edit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px;"><span class="ct-pill">✅</span> Completed Visits This Term</div>
+        <div class="tw">
+          <table>
+            <thead><tr><th>School</th><th>Date</th><th>Time</th><th>Type</th><th>Report Filed</th><th>Visible to CEO</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Ganta Mission School</strong></td><td>Mar 14</td><td>9AM–2PM</td><td>Full Inspection</td><td><span class="chip-ok">✅ Filed</span></td><td><span class="chip-ok">✅ Yes</span></td></tr>
+              <tr><td><strong>Nimba County High</strong></td><td>Mar 10</td><td>10AM–1PM</td><td>Routine Check</td><td><span class="chip-ok">✅ Filed</span></td><td><span class="chip-ok">✅ Yes</span></td></tr>
+              <tr><td><strong>Tappita High School</strong></td><td>Feb 21</td><td>8AM–12PM</td><td>Full Inspection</td><td><span class="chip-ok">✅ Filed</span></td><td><span class="chip-ok">✅ Yes</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>

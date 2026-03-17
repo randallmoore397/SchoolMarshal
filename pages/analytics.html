@@ -1,0 +1,75 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: analytics -->
+<div id="p-analytics" class="panel">
+      <div class="phead">
+        <div><div class="ph-t">Analytics & Reports</div><div class="ph-s">Educational performance insights across all counties</div></div>
+        <div class="ph-actions">
+          <select style="width:150px;"><option>All Counties</option><option>Montserrado</option></select>
+          <select style="width:145px;"><option>Term 2, 2025</option><option>Term 1, 2025</option></select>
+          <button class="btn btn-primary btn-sm">⬇️ Export PDF</button>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="kpi kpi-em"><div class="kpi-top"><div class="kpi-icon-wrap">🎓</div><div class="kpi-trend trend-up">↑ 3%</div></div><div class="kpi-divider"></div><div class="kpi-num">74%</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Passing Rate</span></div></div>
+        <div class="kpi kpi-blue"><div class="kpi-top"><div class="kpi-icon-wrap">📅</div><div class="kpi-trend trend-up">↑ 1.2%</div></div><div class="kpi-divider"></div><div class="kpi-num">89%</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Avg Attendance</span></div></div>
+        <div class="kpi kpi-amber"><div class="kpi-top"><div class="kpi-icon-wrap">🔁</div><div class="kpi-trend trend-down">↓ 18</div></div><div class="kpi-divider"></div><div class="kpi-num">342</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Transfers</span></div></div>
+        <div class="kpi kpi-violet"><div class="kpi-top"><div class="kpi-icon-wrap">🆕</div><div class="kpi-trend trend-up">↑ 12%</div></div><div class="kpi-divider"></div><div class="kpi-num">4,812</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">New Enrollments</span></div></div>
+      </div>
+      <div class="g2" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:16px;"><span class="ct-pill">📊</span> Grade Distribution</div>
+          <div style="display:flex;flex-direction:column;gap:13px;">
+            <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;"><span style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;"><span class="gc gA">A</span> Excellent 80–100%</span><strong style="color:var(--green)">18%</strong></div><div class="pb" style="height:8px;"><div class="pf" style="width:18%;height:100%;"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;"><span style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;"><span class="gc gB">B</span> Good 70–79%</span><strong style="color:var(--blue)">29%</strong></div><div class="pb" style="height:8px;"><div class="pf pf-b" style="width:29%;height:100%;"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;"><span style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;"><span class="gc gC">C</span> Satisfactory 60–69%</span><strong style="color:var(--amber)">27%</strong></div><div class="pb" style="height:8px;"><div class="pf pf-a" style="width:27%;height:100%;"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;"><span style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;"><span class="gc gD">D</span> Borderline 50–59%</span><strong style="color:#C2410C">15%</strong></div><div class="pb" style="height:8px;"><div class="pf" style="width:15%;height:100%;background:linear-gradient(90deg,#C2410C,#FB923C);"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;"><span style="display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;"><span class="gc gF">F</span> Failing below 50%</span><strong style="color:var(--red)">11%</strong></div><div class="pb" style="height:8px;"><div class="pf pf-r" style="width:11%;height:100%;"></div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px;"><span class="ct-pill">📥</span> Downloadable Reports</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);">
+              <div><div style="font-size:13px;font-weight:700;">Enrollment Summary</div><div style="font-size:11.5px;color:var(--t4);">All 15 counties · Term 2, 2025</div></div>
+              <button class="btn btn-outline btn-xs">⬇️</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);">
+              <div><div style="font-size:13px;font-weight:700;">Teacher Credential Audit</div><div style="font-size:11.5px;color:var(--t4);">Updated Mar 14, 2025</div></div>
+              <button class="btn btn-outline btn-xs">⬇️</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:var(--red-bg);border:1.5px solid var(--red-b);border-radius:var(--r);">
+              <div><div style="font-size:13px;font-weight:700;">Fraud Incident Log</div><div style="font-size:11.5px;color:var(--red);">Year-to-date · Confidential</div></div>
+              <button class="btn btn-red btn-xs">🔒</button>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);">
+              <div><div style="font-size:13px;font-weight:700;">County Compliance Status</div><div style="font-size:11.5px;color:var(--t4);">All 15 counties — live</div></div>
+              <button class="btn btn-outline btn-xs">⬇️</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px;"><span class="ct-pill">🏆</span> Top Performing Schools</div>
+        <div class="tw">
+          <table>
+            <thead><tr><th>Rank</th><th>School</th><th>County</th><th>Students</th><th>Pass Rate</th><th>Avg Score</th><th>Attendance</th></tr></thead>
+            <tbody>
+              <tr><td>🥇 1</td><td><strong>C.D.B. King Elementary</strong></td><td>Montserrado</td><td>842</td><td><span class="badge bg">93%</span></td><td><span class="gc gA">86%</span></td><td>92%</td></tr>
+              <tr><td>🥈 2</td><td><strong>Bong County Grammar</strong></td><td>Bong</td><td>740</td><td><span class="badge bg">88%</span></td><td><span class="gc gB">81%</span></td><td>91%</td></tr>
+              <tr><td>🥉 3</td><td><strong>Nimba County High</strong></td><td>Nimba</td><td>1,204</td><td><span class="badge bg">85%</span></td><td><span class="gc gB">79%</span></td><td>89%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>

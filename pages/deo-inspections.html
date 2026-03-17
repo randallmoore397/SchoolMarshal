@@ -1,0 +1,117 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: deo-inspections -->
+<div id="p-deo-inspect" class="panel">
+      <div class="phead">
+        <div>
+          <div class="ph-t">School Inspection Reports</div>
+          <div class="ph-s">Log and track physical school visits — Ganta District</div>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-outline btn-sm">⬇️ Export</button>
+          <button class="btn btn-primary btn-sm" onclick="openM('m-new-inspection')">➕ Log New Inspection</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="kpi kpi-em"><div class="kpi-top"><div class="kpi-icon-wrap">🔎</div><div class="kpi-trend trend-up">↑ 3</div></div><div class="kpi-divider"></div><div class="kpi-num">14</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Inspections This Term</span></div></div>
+        <div class="kpi kpi-blue"><div class="kpi-top"><div class="kpi-icon-wrap">📤</div><div class="kpi-trend trend-up">↑ 2</div></div><div class="kpi-divider"></div><div class="kpi-num">11</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Submitted to CEO</span></div></div>
+        <div class="kpi kpi-amber"><div class="kpi-top"><div class="kpi-icon-wrap">📝</div><div class="kpi-trend trend-flat">→</div></div><div class="kpi-divider"></div><div class="kpi-num">3</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Drafts Pending</span></div></div>
+        <div class="kpi kpi-violet"><div class="kpi-top"><div class="kpi-icon-wrap">✅</div><div class="kpi-trend trend-up">↑ 1</div></div><div class="kpi-divider"></div><div class="kpi-num">9</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Reviewed by CEO</span></div></div>
+      </div>
+
+      <div class="g2" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="card-hd">
+            <div class="card-title"><span class="ct-pill">📋</span> Recent Inspections</div>
+            <button class="btn btn-outline btn-xs">View All</button>
+          </div>
+          <div class="tw">
+            <table>
+              <thead><tr><th>School</th><th>Date</th><th>Inspector</th><th>Overall</th><th>Status</th><th></th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><strong>Ganta Mission School</strong></td><td>Mar 14, 2025</td><td>B. Togba</td>
+                  <td><span class="badge ba">Fair</span></td>
+                  <td><span class="badge bg">Submitted</span></td>
+                  <td><button class="btn btn-outline btn-xs" onclick="openM('m-view-inspection')">View</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Nimba County High</strong></td><td>Mar 10, 2025</td><td>B. Togba</td>
+                  <td><span class="badge bg">Good</span></td>
+                  <td><span class="badge bg">Submitted</span></td>
+                  <td><button class="btn btn-outline btn-xs" onclick="openM('m-view-inspection')">View</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Zoe Town Primary</strong></td><td>Mar 6, 2025</td><td>B. Togba</td>
+                  <td><span class="badge br">Poor</span></td>
+                  <td><span class="badge bv">CEO Reviewed</span></td>
+                  <td><button class="btn btn-outline btn-xs" onclick="openM('m-view-inspection')">View</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Saclepea Secondary</strong></td><td>Feb 28, 2025</td><td>B. Togba</td>
+                  <td><span class="badge bg">Good</span></td>
+                  <td><span class="badge ba">Draft</span></td>
+                  <td><button class="btn btn-primary btn-xs" onclick="openM('m-new-inspection')">Complete</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Tappita High School</strong></td><td>Feb 21, 2025</td><td>B. Togba</td>
+                  <td><span class="badge bg">Good</span></td>
+                  <td><span class="badge bv">CEO Reviewed</span></td>
+                  <td><button class="btn btn-outline btn-xs" onclick="openM('m-view-inspection')">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px;"><span class="ct-pill">📊</span> School Rating Summary</div>
+          <div style="display:flex;flex-direction:column;gap:13px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;"><span class="badge bg" style="padding:3px 9px;">Excellent</span></span>
+                <strong style="color:var(--green)">2 schools</strong>
+              </div>
+              <div class="pb"><div class="pf" style="width:14%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;"><span class="badge bb" style="padding:3px 9px;">Good</span></span>
+                <strong style="color:var(--blue)">7 schools</strong>
+              </div>
+              <div class="pb"><div class="pf pf-b" style="width:50%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;"><span class="badge ba" style="padding:3px 9px;">Fair</span></span>
+                <strong style="color:var(--amber)">3 schools</strong>
+              </div>
+              <div class="pb"><div class="pf pf-a" style="width:21%"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <span style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;"><span class="badge br" style="padding:3px 9px;">Poor</span></span>
+                <strong style="color:var(--red)">2 schools</strong>
+              </div>
+              <div class="pb"><div class="pf pf-r" style="width:14%"></div></div>
+            </div>
+            <div class="div" style="margin:4px 0;"></div>
+            <div style="background:var(--amber-bg);border:1.5px solid var(--amber-b);border-radius:var(--r);padding:12px 14px;">
+              <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:4px;">⚠️ Needs Attention</div>
+              <div style="font-size:13px;color:var(--t2);">2 schools rated <strong>Poor</strong> require follow-up visits within 30 days per MOE guidelines.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

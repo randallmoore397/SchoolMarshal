@@ -1,0 +1,37 @@
+/* ── DEO Teacher Note Rows ── */
+.note-teacher-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: var(--r); cursor: pointer;
+  transition: background .12s; border: 1.5px solid transparent;
+}
+.note-teacher-row:hover { background: var(--bg); }
+.note-teacher-row.on {
+  background: var(--em-pale);
+  border-color: rgba(16,185,129,.2);
+}
+
+/* ── DEO Calendar Day Cells ── */
+.cal-day {
+  aspect-ratio: 1; border-radius: var(--r); border: 1.5px solid var(--border);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: var(--t2); cursor: pointer;
+  transition: all .15s; background: var(--surface); padding: 4px;
+  position: relative;
+}
+.cal-day:hover { border-color: var(--em); background: var(--em-pale); }
+.cal-day.today { border-color: var(--em); background: var(--em-pale); color: var(--em-2); font-weight:800; }
+.cal-day.has-visit { background: var(--blue-bg); border-color: var(--blue-b); color: var(--blue); }
+.cal-day.has-visit::after {
+  content: '';
+  position: absolute; bottom: 4px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--blue);
+}
+.cal-day.past { opacity: .4; pointer-events: none; }
+.cal-day.empty { border-color: transparent; background: transparent; cursor: default; }
+
+/* Responsive auth */
+@media (max-width: 760px) {
+  .auth-left { display: none; }
+  .auth-right { padding: 28px 20px; }
+}

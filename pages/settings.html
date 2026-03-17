@@ -1,0 +1,62 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: settings -->
+<div id="p-settings" class="panel">
+      <div class="phead">
+        <div><div class="ph-t">Settings</div><div class="ph-s">Account, security, and system configuration</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px;"><span class="ct-pill">👤</span> Account Settings</div>
+          <div class="fg">
+            <div class="fi"><label>Full Name</label><input type="text" value="James Kollie"></div>
+            <div class="fi"><label>Role</label><input type="text" value="County Education Officer" readonly></div>
+            <div class="fi"><label>Assigned County</label><input type="text" value="Montserrado" readonly></div>
+            <div class="fi"><label>Official Email</label><input type="email" value="j.kollie@moe.gov.lr"></div>
+            <div class="fi"><label>Phone</label><input type="tel" value="+231 776 XXX XXX"></div>
+            <div class="fi"><label>Staff ID</label><input type="text" value="CEO-MO-0024" readonly></div>
+            <div class="fi full"><label>Current Password</label><input type="password" placeholder="••••••••••"></div>
+            <div class="fi"><label>New Password</label><input type="password" placeholder="New password"></div>
+            <div class="fi"><label>Confirm New</label><input type="password" placeholder="Confirm password"></div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:8px;">
+            <button class="btn btn-primary" onclick="showToast('Settings saved.','ok')">💾 Save Changes</button>
+            <button class="btn btn-outline">Discard</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:13px;"><span class="ct-pill">🔐</span> Permissions</div>
+            <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bg2);">View All Student Records<span class="badge bg">✅ Enabled</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bg2);">Upload Report Cards<span class="badge bg">✅ Enabled</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bg2);">Verify Student Records<span class="badge bg">✅ Enabled</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bg2);">Manage Fraud Alerts<span class="badge bg">✅ Enabled</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bg2);">Send Announcements<span class="badge bg">✅ Enabled</span></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;">System Administration<span class="badge br">🔒 Restricted</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title" style="margin-bottom:12px;"><span class="ct-pill">ℹ️</span> System Info</div>
+            <div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--t3);">
+              <div style="display:flex;justify-content:space-between;"><span>Application</span><strong style="color:var(--t1)">SchoolMarshal</strong></div>
+              <div style="display:flex;justify-content:space-between;"><span>Version</span><span class="chip-id">v2.1.0</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Ministry</span><span>Education, Republic of Liberia</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Last Backup</span><span>Today, 06:00 AM</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Database</span><span style="color:var(--green);font-weight:700;">🟢 Secure · Encrypted</span></div>
+              <div style="display:flex;justify-content:space-between;"><span>Session</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;">Expires in 6h 42m</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

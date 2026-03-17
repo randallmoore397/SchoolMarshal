@@ -1,0 +1,40 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: attendance -->
+<div id="p-attendance" class="panel">
+      <div class="phead">
+        <div><div class="ph-t">Attendance Tracking</div><div class="ph-s">County and school-level attendance — Term 2, 2025</div></div>
+        <div class="ph-actions"><button class="btn btn-outline btn-sm">📊 Export</button><button class="btn btn-primary btn-sm">➕ Record</button></div>
+      </div>
+      <div class="stats-row">
+        <div class="kpi kpi-em"><div class="kpi-top"><div class="kpi-icon-wrap">📅</div><div class="kpi-trend trend-up">↑ 1.2%</div></div><div class="kpi-divider"></div><div class="kpi-num">89%</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Avg Attendance</span></div></div>
+        <div class="kpi kpi-red"><div class="kpi-top"><div class="kpi-icon-wrap">⛔</div><div class="kpi-trend trend-down">↑ 140</div></div><div class="kpi-divider"></div><div class="kpi-num">2,840</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Absences This Week</span></div></div>
+        <div class="kpi kpi-amber"><div class="kpi-top"><div class="kpi-icon-wrap">🏫</div><div class="kpi-trend trend-flat">→</div></div><div class="kpi-divider"></div><div class="kpi-num">12</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Schools Below 75%</span></div></div>
+        <div class="kpi kpi-blue"><div class="kpi-top"><div class="kpi-icon-wrap">📋</div><div class="kpi-trend trend-flat">→</div></div><div class="kpi-divider"></div><div class="kpi-num">38</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Days Tracked</span></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px;"><span class="ct-pill">📊</span> Attendance by County</div>
+        <div class="tw">
+          <table>
+            <thead><tr><th>County</th><th>Reporting</th><th>Students</th><th>Present Today</th><th>Rate</th><th>Trend</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><strong>Montserrado</strong></td><td>187/187</td><td>34,200</td><td>30,780</td><td><span class="badge bg">90%</span></td><td style="color:var(--green);font-weight:700;">↑ +1.2%</td><td><button class="btn btn-outline btn-xs">Details</button></td></tr>
+              <tr><td><strong>Nimba</strong></td><td>124/124</td><td>22,800</td><td>20,064</td><td><span class="badge bg">88%</span></td><td style="color:var(--t4);">→ Stable</td><td><button class="btn btn-outline btn-xs">Details</button></td></tr>
+              <tr><td><strong>Bong</strong></td><td>92/98</td><td>18,400</td><td>15,088</td><td><span class="badge ba">82%</span></td><td style="color:var(--red);font-weight:700;">↓ -0.8%</td><td><button class="btn btn-outline btn-xs">Details</button></td></tr>
+              <tr><td><strong>Lofa</strong></td><td>62/76</td><td>13,100</td><td>9,816</td><td><span class="badge br">75%</span></td><td style="color:var(--red);font-weight:700;">↓ -2.1%</td><td><button class="btn btn-red btn-xs">Investigate</button></td></tr>
+              <tr><td><strong>Margibi</strong></td><td>88/88</td><td>16,700</td><td>15,197</td><td><span class="badge bg">91%</span></td><td style="color:var(--green);font-weight:700;">↑ +0.5%</td><td><button class="btn btn-outline btn-xs">Details</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>

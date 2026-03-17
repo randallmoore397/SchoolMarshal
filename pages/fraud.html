@@ -1,0 +1,32 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: fraud -->
+<div id="p-fraud" class="panel">
+      <div class="phead">
+        <div><div class="ph-t">Fraud Detection & Alerts</div><div class="ph-s">Flagged records requiring urgent review and resolution</div></div>
+        <span class="badge br" style="font-size:12px;padding:7px 14px;">3 Open Flags</span>
+      </div>
+      <div class="alert alert-e"><span class="alert-icon">🚨</span><div><strong>Critical — FLAG-001:</strong> The same student ID appears at two schools in two different counties simultaneously. Investigate immediately.</div></div>
+      <div class="card">
+        <div class="tw">
+          <table>
+            <thead><tr><th>Flag ID</th><th>Type</th><th>Student</th><th>Student ID</th><th>Details</th><th>Severity</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><span class="chip-id">FLAG-001</span></td><td>🔴 Duplicate ID</td><td>Emmanuel K. Boakai</td><td><span class="chip-id">LR-2024-00842</span></td><td style="font-size:12px;max-width:180px;white-space:normal">ID in records at Nimba High and Bong Grammar simultaneously</td><td><span class="badge br">Critical</span></td><td><span class="badge ba">Under Review</span></td><td><button class="btn btn-red btn-xs">Investigate</button></td></tr>
+              <tr><td><span class="chip-id">FLAG-002</span></td><td>🟡 Grade Mismatch</td><td>Peter S. Kpah</td><td><span class="chip-id">LR-2023-00510</span></td><td style="font-size:12px;max-width:180px;white-space:normal">Report card grades differ from teacher-entered records</td><td><span class="badge ba">High</span></td><td><span class="badge bn">Pending</span></td><td><button class="btn btn-amber btn-xs">Review</button></td></tr>
+              <tr><td><span class="chip-id">FLAG-003</span></td><td>🟡 Unauth. Transfer</td><td>Agnes K. Dolo</td><td><span class="chip-id">LR-2022-00387</span></td><td style="font-size:12px;max-width:180px;white-space:normal">Transfer bypassed district approval workflow</td><td><span class="badge bb">Medium</span></td><td><span class="badge bn">New</span></td><td><button class="btn btn-outline btn-xs">Review</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>

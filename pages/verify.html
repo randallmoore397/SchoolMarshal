@@ -1,0 +1,81 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: verify -->
+<div id="p-verify" class="panel">
+      <div class="phead">
+        <div><div class="ph-t">Verify Student / Record</div><div class="ph-s">Official source of truth — all queries time-stamped and audit-logged</div></div>
+      </div>
+      <div style="max-width:740px;margin:0 auto;">
+        <div class="alert alert-em"><span class="alert-icon">🔒</span><div>This is the <strong>official verification portal</strong>. Results are logged per MOE compliance requirements. Unauthorized use is prohibited.</div></div>
+        <div class="card">
+          <div class="tabs">
+            <div class="tab on" onclick="stab(this,'vt-id')">🪪 By Student ID</div>
+            <div class="tab" onclick="stab(this,'vt-name')">👤 By Name</div>
+            <div class="tab" onclick="stab(this,'vt-rc')">📄 Report Card</div>
+          </div>
+          <div class="tabp on" id="vt-id">
+            <div class="fi" style="margin-bottom:12px;"><label>National Student ID</label><input type="text" placeholder="e.g.  LR-2024-00841" style="font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:1px;"></div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="doVerify()">🔍 Verify Student Record</button>
+          </div>
+          <div class="tabp" id="vt-name">
+            <div class="fg" style="margin-bottom:12px;">
+              <div class="fi"><label>First Name</label><input type="text" placeholder="First name"></div>
+              <div class="fi"><label>Last Name</label><input type="text" placeholder="Last name"></div>
+              <div class="fi"><label>Date of Birth</label><input type="date"></div>
+              <div class="fi"><label>County</label><select><option>Any County</option><option>Montserrado</option><option>Nimba</option></select></div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="doVerify()">🔍 Search & Verify</button>
+          </div>
+          <div class="tabp" id="vt-rc">
+            <div class="fi" style="margin-bottom:12px;"><label>Student ID on Report Card</label><input type="text" placeholder="Enter ID from card" style="font-family:'JetBrains Mono',monospace;"></div>
+            <div class="upz" style="margin-bottom:12px;"><input type="file" accept="image/*"><div class="upz-ic">📸</div><div class="upz-title">Upload Report Card Image</div><div class="upz-sub">Front side · JPG or PNG</div></div>
+            <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="doVerify()">🔍 Verify Authenticity</button>
+          </div>
+
+          <!-- Result -->
+          <div class="vbox vbox-ok on" id="v-res">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+              <span style="font-size:26px;">✅</span>
+              <div style="flex:1;">
+                <div style="font-size:15px;font-weight:800;color:var(--green);letter-spacing:-.2px;">Student Verified — Record Authentic</div>
+                <div style="font-size:12px;color:var(--green);opacity:.7;margin-top:2px;">Matched in national DB · Logged · Mar 17, 2025 10:42 AM</div>
+              </div>
+              <div class="vbox-stamp">✅ AUTHENTIC</div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:14px;">
+              <div class="stu-photo">👧</div>
+              <div class="det-grid" style="flex:1;">
+                <div><div class="det-lbl">Full Name</div><div class="det-val">Martha J. Wolo</div></div>
+                <div><div class="det-lbl">Student ID</div><div class="det-val"><span class="chip-id">LR-2024-00841</span></div></div>
+                <div><div class="det-lbl">School</div><div class="det-val">C.D.B. King Elementary</div></div>
+                <div><div class="det-lbl">Grade</div><div class="det-val">Grade 8</div></div>
+                <div><div class="det-lbl">County</div><div class="det-val">Montserrado</div></div>
+                <div><div class="det-lbl">Status</div><div class="det-val"><span class="badge bg">Active</span></div></div>
+              </div>
+            </div>
+            <div class="div"></div>
+            <div style="font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--t4);font-weight:700;margin-bottom:8px;">Academic Summary</div>
+            <div class="tw">
+              <table>
+                <thead><tr><th>Term</th><th>School</th><th>Level</th><th>Avg Score</th><th>Result</th></tr></thead>
+                <tbody>
+                  <tr><td>Term 2, 2024</td><td>C.D.B. King Elementary</td><td>Grade 8</td><td><span class="gc gB">82%</span></td><td><span class="badge bg">Pass</span></td></tr>
+                  <tr><td>Term 1, 2024</td><td>C.D.B. King Elementary</td><td>Grade 8</td><td><span class="gc gB">79%</span></td><td><span class="badge bg">Pass</span></td></tr>
+                  <tr><td>2023</td><td>C.D.B. King Elementary</td><td>Grade 7</td><td><span class="gc gA">88%</span></td><td><span class="badge bg">Pass</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

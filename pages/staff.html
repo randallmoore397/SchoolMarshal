@@ -1,0 +1,32 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: staff -->
+<div id="p-staff" class="panel">
+      <div class="phead">
+        <div><div class="ph-t">Staff & Teachers</div><div class="ph-s">All registered educators and administrative staff</div></div>
+        <div class="ph-actions"><button class="btn btn-outline btn-sm">⬇️ Export</button><button class="btn btn-primary btn-sm">➕ Register Staff</button></div>
+      </div>
+      <div class="card">
+        <div class="tw">
+          <table>
+            <thead><tr><th>Staff ID</th><th>Name</th><th>Role</th><th>School</th><th>County</th><th>Assoc.</th><th>Credential</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><span class="chip-id">TEA-001284</span></td><td><strong>Ms. A. Peabody</strong></td><td>Class Teacher</td><td>C.D.B. King Elementary</td><td>Montserrado</td><td>NTA</td><td><span class="chip-ok">✅ Verified</span></td><td><span class="badge bg">Active</span></td></tr>
+              <tr><td><span class="chip-id">TEA-000920</span></td><td><strong>Mr. J. Tarpeh</strong></td><td>Senior Teacher</td><td>Nimba County High</td><td>Nimba</td><td>NTA</td><td><span class="chip-ok">✅ Verified</span></td><td><span class="badge bg">Active</span></td></tr>
+              <tr><td><span class="chip-id">TEA-001105</span></td><td><strong>Mr. P. Flomo</strong></td><td>Principal</td><td>Lofa Central High</td><td>Lofa</td><td>LPA</td><td><span class="chip-pend">⏳ Pending</span></td><td><span class="badge ba">Review</span></td></tr>
+              <tr><td><span class="chip-id">TEA-000714</span></td><td><strong>Ms. G. Tarr</strong></td><td>Vice Principal</td><td>Bong County Grammar</td><td>Bong</td><td>NTA</td><td><span class="chip-ok">✅ Verified</span></td><td><span class="badge bg">Active</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>

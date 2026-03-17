@@ -1,0 +1,78 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: schools -->
+<div id="p-schools" class="panel">
+      <div class="phead">
+        <div><div class="ph-t">Schools Registry</div><div class="ph-s">847 schools registered across all 15 counties</div></div>
+        <div class="ph-actions">
+          <input type="text" placeholder="🔍 Search schools…" style="width:200px;">
+          <button class="btn btn-primary btn-sm">➕ Register School</button>
+        </div>
+      </div>
+      <div class="school-grid">
+        <div class="school-card">
+          <div class="sc-top"><span class="sc-emoji">🏫</span><span class="badge bg">Active</span></div>
+          <div class="sc-name">C.D.B. King Elementary School</div>
+          <div style="font-size:11.5px;color:var(--t3);margin-bottom:8px;">📍 Monrovia · Montserrado County</div>
+          <div class="sc-stats">
+            <div class="sc-stat"><div class="sc-sv">842</div><div class="sc-sl">Students</div></div>
+            <div class="sc-stat"><div class="sc-sv">38</div><div class="sc-sl">Teachers</div></div>
+          </div>
+        </div>
+        <div class="school-card">
+          <div class="sc-top"><span class="sc-emoji">🏫</span><span class="badge bg">Active</span></div>
+          <div class="sc-name">Nimba County High School</div>
+          <div style="font-size:11.5px;color:var(--t3);margin-bottom:8px;">📍 Ganta · Nimba County</div>
+          <div class="sc-stats">
+            <div class="sc-stat"><div class="sc-sv">1,204</div><div class="sc-sl">Students</div></div>
+            <div class="sc-stat"><div class="sc-sv">52</div><div class="sc-sl">Teachers</div></div>
+          </div>
+        </div>
+        <div class="school-card">
+          <div class="sc-top"><span class="sc-emoji">🏫</span><span class="badge ba">Review</span></div>
+          <div class="sc-name">Ganta Mission School</div>
+          <div style="font-size:11.5px;color:var(--t3);margin-bottom:8px;">📍 Ganta · Nimba County</div>
+          <div class="sc-stats">
+            <div class="sc-stat"><div class="sc-sv">660</div><div class="sc-sl">Students</div></div>
+            <div class="sc-stat"><div class="sc-sv">28</div><div class="sc-sl">Teachers</div></div>
+          </div>
+        </div>
+        <div class="school-card">
+          <div class="sc-top"><span class="sc-emoji">🏫</span><span class="badge bg">Active</span></div>
+          <div class="sc-name">Lofa Central High School</div>
+          <div style="font-size:11.5px;color:var(--t3);margin-bottom:8px;">📍 Voinjama · Lofa County</div>
+          <div class="sc-stats">
+            <div class="sc-stat"><div class="sc-sv">980</div><div class="sc-sl">Students</div></div>
+            <div class="sc-stat"><div class="sc-sv">44</div><div class="sc-sl">Teachers</div></div>
+          </div>
+        </div>
+        <div class="school-card">
+          <div class="sc-top"><span class="sc-emoji">🏫</span><span class="badge bg">Active</span></div>
+          <div class="sc-name">Bong County Grammar School</div>
+          <div style="font-size:11.5px;color:var(--t3);margin-bottom:8px;">📍 Gbarnga · Bong County</div>
+          <div class="sc-stats">
+            <div class="sc-stat"><div class="sc-sv">740</div><div class="sc-sl">Students</div></div>
+            <div class="sc-stat"><div class="sc-sv">34</div><div class="sc-sl">Teachers</div></div>
+          </div>
+        </div>
+        <div class="school-card">
+          <div class="sc-top"><span class="sc-emoji">🏫</span><span class="badge bb">New</span></div>
+          <div class="sc-name">Margibi District Community School</div>
+          <div style="font-size:11.5px;color:var(--t3);margin-bottom:8px;">📍 Kakata · Margibi County</div>
+          <div class="sc-stats">
+            <div class="sc-stat"><div class="sc-sv">520</div><div class="sc-sl">Students</div></div>
+            <div class="sc-stat"><div class="sc-sv">22</div><div class="sc-sl">Teachers</div></div>
+          </div>
+        </div>
+      </div>
+    </div>

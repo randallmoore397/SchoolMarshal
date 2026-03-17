@@ -1,0 +1,350 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Modals: All overlay dialogs -->
+<!-- ╔══════════════════════════════════╗
+     ║           MODALS                ║
+     ╚══════════════════════════════════╝ -->
+
+<!-- Add Student -->
+<div class="overlay" id="m-add-stu">
+  <div class="modal">
+    <div class="mhd"><div class="mhd-title">➕ Register New Student</div><button class="mhd-x" onclick="closeM('m-add-stu')">✕</button></div>
+    <div class="mbd">
+      <div class="fg">
+        <div class="fi"><label>First Name</label><input type="text" placeholder="First name"></div>
+        <div class="fi"><label>Middle Name</label><input type="text" placeholder="Optional"></div>
+        <div class="fi"><label>Last Name</label><input type="text" placeholder="Last name"></div>
+        <div class="fi"><label>Date of Birth</label><input type="date"></div>
+        <div class="fi"><label>Gender</label><select><option>Male</option><option>Female</option></select></div>
+        <div class="fi"><label>County</label><select><option>Montserrado</option><option>Nimba</option><option>Bong</option><option>Lofa</option></select></div>
+        <div class="fi"><label>School</label><select><option>C.D.B. King Elementary</option><option>Nimba County High</option><option>Bong County Grammar</option></select></div>
+        <div class="fi"><label>Grade</label><select><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select></div>
+        <div class="fi"><label>Guardian Name</label><input type="text" placeholder="Guardian full name"></div>
+        <div class="fi"><label>Guardian Phone</label><input type="tel" placeholder="+231 77X XXX XXX"></div>
+        <div class="fi full"><label>Previous School History</label><textarea placeholder="Previous schools attended, or blank if first enrollment…"></textarea></div>
+      </div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-outline" onclick="closeM('m-add-stu')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeM('m-add-stu');showToast('Student registered! ID: LR-2025-01205','ok')">✅ Register Student</button>
+    </div>
+  </div>
+</div>
+
+<!-- Student Detail -->
+<div class="overlay" id="m-stu">
+  <div class="modal wide">
+    <div class="mhd"><div class="mhd-title">🎒 Martha J. Wolo — Student Profile</div><button class="mhd-x" onclick="closeM('m-stu')">✕</button></div>
+    <div class="mbd">
+      <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:18px;padding:16px;background:var(--bg);border-radius:var(--r2);border:1.5px solid var(--border);">
+        <div class="stu-photo" style="font-size:34px;width:68px;height:68px;">👧</div>
+        <div style="flex:1;">
+          <div style="font-size:19px;font-weight:800;color:var(--t1);letter-spacing:-.3px;">Martha J. Wolo</div>
+          <div style="font-size:12.5px;color:var(--t3);margin-top:2px;">C.D.B. King Elementary · Grade 8 · Montserrado</div>
+          <div style="margin-top:9px;display:flex;gap:7px;flex-wrap:wrap;">
+            <span class="chip-id">LR-2024-00841</span>
+            <span class="badge bg">Active</span>
+            <span class="chip-ok">✅ Verified</span>
+          </div>
+        </div>
+      </div>
+      <div class="tabs">
+        <div class="tab on" onclick="stab(this,'sd-a')">Personal</div>
+        <div class="tab" onclick="stab(this,'sd-b')">School History</div>
+        <div class="tab" onclick="stab(this,'sd-c')">Grades</div>
+        <div class="tab" onclick="stab(this,'sd-d')">Documents</div>
+      </div>
+      <div class="tabp on" id="sd-a">
+        <div class="fg">
+          <div class="fi"><label>Date of Birth</label><input type="text" value="April 14, 2011" readonly></div>
+          <div class="fi"><label>Gender</label><input type="text" value="Female" readonly></div>
+          <div class="fi"><label>County</label><input type="text" value="Montserrado" readonly></div>
+          <div class="fi"><label>District</label><input type="text" value="Central Monrovia" readonly></div>
+          <div class="fi full"><label>Guardian</label><input type="text" value="Mrs. Rebecca Wolo · +231 776 123 456" readonly></div>
+        </div>
+      </div>
+      <div class="tabp" id="sd-b">
+        <div class="tw"><table>
+          <thead><tr><th>Year</th><th>School</th><th>Grade</th><th>County</th><th>Reason</th></tr></thead>
+          <tbody>
+            <tr><td>2024–Present</td><td>C.D.B. King Elementary</td><td>Grade 8</td><td>Montserrado</td><td>—</td></tr>
+            <tr><td>2023–2024</td><td>C.D.B. King Elementary</td><td>Grade 7</td><td>Montserrado</td><td>Promoted</td></tr>
+            <tr><td>2022–2023</td><td>Trinity Primary School</td><td>Grade 6</td><td>Montserrado</td><td>Family Transfer</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="tabp" id="sd-c">
+        <div class="tw"><table>
+          <thead><tr><th>Term</th><th>Subject</th><th>Grade</th><th>Score</th><th>Teacher</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>Term 2, 2024</td><td>Mathematics</td><td><span class="gc gB">B</span></td><td>81%</td><td>Ms. Peabody</td><td><span class="badge bg">Pass</span></td></tr>
+            <tr><td>Term 2, 2024</td><td>English</td><td><span class="gc gA">A</span></td><td>92%</td><td>Mr. Konneh</td><td><span class="badge bg">Pass</span></td></tr>
+            <tr><td>Term 2, 2024</td><td>Science</td><td><span class="gc gB">B</span></td><td>78%</td><td>Ms. Peabody</td><td><span class="badge bg">Pass</span></td></tr>
+            <tr><td>Term 2, 2024</td><td>Social Studies</td><td><span class="gc gA">A</span></td><td>88%</td><td>Mr. Dolo</td><td><span class="badge bg">Pass</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div class="tabp" id="sd-d">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);">
+            <div><div style="font-size:13px;font-weight:700;">📄 Term 2 Report Card (2024)</div><div style="font-size:11.5px;color:var(--t4);">Uploaded Mar 15, 2025 · Ms. Peabody</div></div>
+            <div style="display:flex;gap:6px;"><span class="chip-ok">✅ Verified</span><button class="btn btn-outline btn-xs">View</button></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);">
+            <div><div style="font-size:13px;font-weight:700;">📄 Term 1 Report Card (2024)</div><div style="font-size:11.5px;color:var(--t4);">Uploaded Nov 20, 2024 · Ms. Peabody</div></div>
+            <div style="display:flex;gap:6px;"><span class="chip-ok">✅ Verified</span><button class="btn btn-outline btn-xs">View</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-outline" onclick="closeM('m-stu')">Close</button>
+      <button class="btn btn-outline">🖨 Print</button>
+      <button class="btn btn-primary">✏️ Edit Record</button>
+    </div>
+  </div>
+</div>
+
+<!-- Compose -->
+<div class="overlay" id="m-compose">
+  <div class="modal">
+    <div class="mhd"><div class="mhd-title">✏️ Compose Message</div><button class="mhd-x" onclick="closeM('m-compose')">✕</button></div>
+    <div class="mbd">
+      <div class="fg" style="margin-bottom:12px;">
+        <div class="fi"><label>To</label><select><option>DEOs — All Counties</option><option>Principals Association</option><option>Teachers Association</option><option>Specific School</option><option>MOE National Office</option></select></div>
+        <div class="fi"><label>Priority</label><select><option>Normal</option><option>High</option><option>Urgent</option></select></div>
+        <div class="fi"><label>Category</label><select><option>General</option><option>Compliance</option><option>Alert</option></select></div>
+        <div class="fi"><label>Subject</label><input type="text" placeholder="Message subject"></div>
+      </div>
+      <div class="fi"><label>Message</label><textarea style="min-height:140px;" placeholder="Type your message…"></textarea></div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-outline" onclick="closeM('m-compose')">Cancel</button>
+      <button class="btn btn-outline">💾 Draft</button>
+      <button class="btn btn-primary" onclick="closeM('m-compose');showToast('Message sent.','ok')">📤 Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add District -->
+<div class="overlay" id="m-district">
+  <div class="modal">
+    <div class="mhd"><div class="mhd-title">➕ Add New District</div><button class="mhd-x" onclick="closeM('m-district')">✕</button></div>
+    <div class="mbd">
+      <div class="fg">
+        <div class="fi"><label>District Name</label><input type="text" placeholder="e.g. Ganta District"></div>
+        <div class="fi"><label>Parent County</label><select><option>Montserrado</option><option>Nimba</option><option>Bong</option><option>Lofa</option></select></div>
+        <div class="fi full"><label>District Education Officer</label><input type="text" placeholder="Officer full name"></div>
+        <div class="fi"><label>Officer Phone</label><input type="tel" placeholder="+231 77X XXX XXX"></div>
+        <div class="fi"><label>Officer Email</label><input type="email" placeholder="officer@moe.gov.lr"></div>
+      </div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-outline" onclick="closeM('m-district')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeM('m-district');showToast('District added.','ok')">Add District</button>
+    </div>
+  </div>
+</div>
+
+<!-- Announce -->
+<div class="overlay" id="m-announce">
+  <div class="modal">
+    <div class="mhd"><div class="mhd-title">📢 New Announcement</div><button class="mhd-x" onclick="closeM('m-announce')">✕</button></div>
+    <div class="mbd">
+      <div class="fg">
+        <div class="fi full"><label>Title</label><input type="text" placeholder="Announcement title"></div>
+        <div class="fi"><label>Category</label><select><option>Info</option><option>Urgent</option><option>Deadline</option><option>Policy</option><option>System</option></select></div>
+        <div class="fi"><label>Audience</label><select><option>All Counties</option><option>Specific County</option><option>All Schools</option><option>All Teachers</option></select></div>
+        <div class="fi full"><label>Content</label><textarea style="min-height:130px;" placeholder="Full announcement text…"></textarea></div>
+      </div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-outline" onclick="closeM('m-announce')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeM('m-announce');showToast('Announcement published.','ok')">📢 Publish</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DEO MODAL: New Inspection ── -->
+<div class="overlay" id="m-new-inspection">
+  <div class="modal wide">
+    <div class="mhd"><div class="mhd-title">🔎 Log School Inspection</div><button class="mhd-x" onclick="closeM('m-new-inspection')">✕</button></div>
+    <div class="mbd">
+      <div class="fg" style="margin-bottom:14px;">
+        <div class="fi"><label>School</label>
+          <select><option>Nimba County High</option><option>Ganta Mission School</option><option>Zoe Town Primary</option><option>Saclepea Secondary</option><option>Tappita High School</option></select>
+        </div>
+        <div class="fi"><label>Inspection Date</label><input type="date"></div>
+        <div class="fi"><label>Visit Start Time</label><input type="time" value="09:00"></div>
+        <div class="fi"><label>Visit End Time</label><input type="time" value="14:00"></div>
+        <div class="fi"><label>Number of Teachers Present</label><input type="number" placeholder="e.g. 24"></div>
+        <div class="fi"><label>Number of Students Present</label><input type="number" placeholder="e.g. 380"></div>
+        <div class="fi"><label>Expected Enrolment</label><input type="number" placeholder="e.g. 420"></div>
+        <div class="fi"><label>Overall School Rating</label>
+          <select><option>Excellent</option><option>Good</option><option selected>Fair</option><option>Poor</option></select>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:14px;">
+        <div class="fi"><label>Infrastructure Rating</label><select><option>Good</option><option>Fair</option><option>Poor</option></select></div>
+        <div class="fi"><label>Teaching Quality</label><select><option>Good</option><option>Fair</option><option>Poor</option></select></div>
+        <div class="fi"><label>Record Keeping</label><select><option>Good</option><option>Fair</option><option>Poor</option></select></div>
+      </div>
+      <div class="fi" style="margin-bottom:12px;"><label>Observations & Findings</label><textarea style="min-height:110px;" placeholder="Describe key findings, issues observed, positive notes…"></textarea></div>
+      <div class="fi"><label>Recommended Actions</label><textarea style="min-height:80px;" placeholder="List recommended follow-up actions for the school…"></textarea></div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-outline" onclick="closeM('m-new-inspection')">Cancel</button>
+      <button class="btn btn-outline" onclick="closeM('m-new-inspection');showToast('Inspection saved as draft.','info')">💾 Save Draft</button>
+      <button class="btn btn-primary" onclick="closeM('m-new-inspection');showToast('Inspection report submitted to County CEO.','ok')">📤 Submit to CEO</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DEO MODAL: View Inspection ── -->
+<div class="overlay" id="m-view-inspection">
+  <div class="modal wide">
+    <div class="mhd"><div class="mhd-title">📋 Inspection Report — Ganta Mission School</div><button class="mhd-x" onclick="closeM('m-view-inspection')">✕</button></div>
+    <div class="mbd">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:14px;background:var(--bg);border-radius:var(--r2);border:1.5px solid var(--border);margin-bottom:18px;">
+        <div style="flex:1;">
+          <div style="font-size:16px;font-weight:800;color:var(--t1);">Ganta Mission School</div>
+          <div style="font-size:12.5px;color:var(--t3);margin-top:2px;">📍 Ganta District &nbsp;·&nbsp; Inspected: Mar 14, 2025 &nbsp;·&nbsp; 9:00AM – 2:00PM</div>
+        </div>
+        <span class="badge ba" style="font-size:12px;padding:5px 12px;">Overall: Fair</span>
+        <span class="badge bg">Submitted to CEO</span>
+      </div>
+      <div class="g2" style="margin-bottom:16px;">
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--t4);margin-bottom:10px;">Attendance on Visit Day</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 12px;background:var(--bg);border-radius:var(--r);border:1.5px solid var(--border);">
+              <span>Teachers Present</span><strong>22 / 28</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 12px;background:var(--bg);border-radius:var(--r);border:1.5px solid var(--border);">
+              <span>Students Present</span><strong>512 / 660</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 12px;background:var(--amber-bg);border-radius:var(--r);border:1.5px solid var(--amber-b);">
+              <span style="color:var(--amber);font-weight:600;">Attendance Rate</span><strong style="color:var(--amber);">77.6%</strong>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--t4);margin-bottom:10px;">Category Ratings</div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 12px;background:var(--bg);border-radius:var(--r);border:1.5px solid var(--border);">
+              <span>Infrastructure</span><span class="badge ba">Fair</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 12px;background:var(--bg);border-radius:var(--r);border:1.5px solid var(--border);">
+              <span>Teaching Quality</span><span class="badge bg">Good</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:13px;padding:8px 12px;background:var(--bg);border-radius:var(--r);border:1.5px solid var(--border);">
+              <span>Record Keeping</span><span class="badge br">Poor</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fi" style="margin-bottom:12px;"><label>Observations & Findings</label><textarea readonly style="min-height:90px;background:var(--bg);">Roof of Block B requires urgent repair. Classroom registers were incomplete for Grade 7 and 8. Teaching quality observed in Grade 9 and 10 classes was satisfactory. School compound is clean and orderly. Library has limited books.</textarea></div>
+      <div class="fi"><label>Recommended Actions</label><textarea readonly style="min-height:70px;background:var(--bg);">1. Submit infrastructure repair request to district office by March 20. 2. Principal to ensure all class registers updated weekly. 3. Request book donation through county office.</textarea></div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-outline" onclick="closeM('m-view-inspection')">Close</button>
+      <button class="btn btn-outline">🖨 Print Report</button>
+      <button class="btn btn-primary" onclick="closeM('m-view-inspection');showToast('Follow-up visit scheduled.','ok')">📅 Schedule Follow-up</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DEO MODAL: Add Teacher Note ── -->
+<div class="overlay" id="m-add-note">
+  <div class="modal">
+    <div class="mhd"><div class="mhd-title">📝 Add Performance Note</div><button class="mhd-x" onclick="closeM('m-add-note')">✕</button></div>
+    <div class="mbd">
+      <div class="fg" style="margin-bottom:12px;">
+        <div class="fi"><label>Teacher</label>
+          <select><option>Ms. A. Peabody</option><option>Mr. J. Tarpeh</option><option>Ms. G. Tarr</option><option>Mr. T. Konneh</option></select>
+        </div>
+        <div class="fi"><label>Observation Date</label><input type="date"></div>
+        <div class="fi"><label>Context</label>
+          <select><option>Classroom Observation</option><option>School Visit</option><option>Meeting</option><option>Incident Report</option><option>General Note</option></select>
+        </div>
+        <div class="fi"><label>Performance Rating</label>
+          <select><option>Exceeds Expectations</option><option>Meets Expectations</option><option>Needs Improvement</option><option>Unsatisfactory</option></select>
+        </div>
+      </div>
+      <div class="fi"><label>Observation Note</label><textarea style="min-height:120px;" placeholder="Write your private observation here. This note is confidential and will not be visible to the teacher."></textarea></div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-outline" onclick="closeM('m-add-note')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeM('m-add-note');showToast('Note saved to teacher file.','ok')">💾 Save Note</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DEO MODAL: Schedule Visit ── -->
+<div class="overlay" id="m-add-visit">
+  <div class="modal">
+    <div class="mhd"><div class="mhd-title">📅 Schedule School Visit</div><button class="mhd-x" onclick="closeM('m-add-visit')">✕</button></div>
+    <div class="mbd">
+      <div class="fg" style="margin-bottom:12px;">
+        <div class="fi"><label>School</label>
+          <select><option>Nimba County High</option><option>Ganta Mission School</option><option>Zoe Town Primary</option><option>Saclepea Secondary</option><option>Tappita High School</option></select>
+        </div>
+        <div class="fi"><label>Visit Date</label><input type="date"></div>
+        <div class="fi"><label>Start Time</label><input type="time" value="09:00"></div>
+        <div class="fi"><label>End Time</label><input type="time" value="13:00"></div>
+        <div class="fi"><label>Visit Type</label>
+          <select><option>Full Inspection</option><option>Routine Check</option><option>Follow-up Visit</option><option>Credential Audit</option></select>
+        </div>
+        <div class="fi"><label>Notify School Principal</label>
+          <select><option>Yes — send notification</option><option>No — unannounced visit</option></select>
+        </div>
+        <div class="fi"><label>Visible to CEO</label>
+          <select><option>Yes</option><option>No</option></select>
+        </div>
+      </div>
+      <div class="fi"><label>Visit Notes / Agenda</label><textarea style="min-height:80px;" placeholder="What will you focus on during this visit?"></textarea></div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-outline" onclick="closeM('m-add-visit')">Cancel</button>
+      <button class="btn btn-primary" onclick="closeM('m-add-visit');showToast('Visit scheduled. Principal has been notified.','ok')">📅 Schedule Visit</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── DEO MODAL: District Announcement ── -->
+<div class="overlay" id="m-deo-announce">
+  <div class="modal">
+    <div class="mhd"><div class="mhd-title">📣 New District Announcement</div><button class="mhd-x" onclick="closeM('m-deo-announce')">✕</button></div>
+    <div class="mbd">
+      <div class="alert alert-em" style="margin-bottom:16px;">
+        <span class="alert-icon">📍</span>
+        <div>This announcement will be sent <strong>only to schools within Ganta District</strong>. It will not be visible to other districts or counties.</div>
+      </div>
+      <div class="fg" style="margin-bottom:12px;">
+        <div class="fi full"><label>Title</label><input type="text" placeholder="Announcement title"></div>
+        <div class="fi"><label>Category</label>
+          <select><option>Info</option><option>Urgent</option><option>Deadline</option><option>Action Required</option><option>Visit Notice</option></select>
+        </div>
+        <div class="fi"><label>Audience</label>
+          <select><option>All Schools in Ganta District</option><option>Principals Only</option><option>Specific School</option></select>
+        </div>
+        <div class="fi full"><label>Content</label><textarea style="min-height:130px;" placeholder="Announcement text…"></textarea></div>
+      </div>
+    </div>
+    <div class="mft">
+      <button class="btn btn-outline" onclick="closeM('m-deo-announce')">Cancel</button>
+      <button class="btn btn-outline">💾 Save Draft</button>
+      <button class="btn btn-primary" onclick="closeM('m-deo-announce');showToast('Announcement published to Ganta District schools.','ok')">📣 Publish</button>
+    </div>
+  </div>
+</div>

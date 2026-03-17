@@ -1,0 +1,125 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Sidebar: Navigation -->
+<aside class="sb">
+  <div class="sb-brand">
+    <div class="sb-logo-row">
+      <div class="sb-logo">🎓</div>
+      <div>
+        <div class="sb-app-name">SchoolMarshal</div>
+        <div class="sb-app-sub">Liberia · MOE</div>
+      </div>
+    </div>
+    <div class="sb-status">System Online</div>
+  </div>
+
+  <nav class="sb-nav">
+
+    <div class="sb-group">Overview</div>
+    <div class="sb-link on" onclick="go('dash',this)">
+      <div class="sb-ic">⊞</div>
+      <span class="sb-link-text">Dashboard</span>
+    </div>
+
+    <div class="sb-group">Administration</div>
+    <div class="sb-link" onclick="go('counties',this)">
+      <div class="sb-ic">🗺</div><span class="sb-link-text">Counties & Districts</span>
+    </div>
+    <div class="sb-link" onclick="go('schools',this)">
+      <div class="sb-ic">🏫</div><span class="sb-link-text">Schools Registry</span>
+    </div>
+    <div class="sb-link" onclick="go('staff',this)">
+      <div class="sb-ic">👩‍🏫</div><span class="sb-link-text">Staff & Teachers</span>
+    </div>
+    <div class="sb-link" onclick="go('creds',this)">
+      <div class="sb-ic">🎖</div><span class="sb-link-text">Credentials</span>
+    </div>
+
+    <div class="sb-group">Student Records</div>
+    <div class="sb-link" onclick="go('students',this)">
+      <div class="sb-ic">🎒</div><span class="sb-link-text">Student Registry</span>
+    </div>
+    <div class="sb-link" onclick="go('enroll',this)">
+      <div class="sb-ic">🔁</div><span class="sb-link-text">Enrollment & Transfers</span>
+    </div>
+    <div class="sb-link" onclick="go('rc',this)">
+      <div class="sb-ic">📄</div><span class="sb-link-text">Report Cards</span>
+    </div>
+
+    <div class="sb-group">Verification</div>
+    <div class="sb-link" onclick="go('verify',this)">
+      <div class="sb-ic">🔍</div><span class="sb-link-text">Verify Record</span>
+    </div>
+    <div class="sb-link" onclick="go('fraud',this)">
+      <div class="sb-ic">🚨</div><span class="sb-link-text">Fraud Alerts</span>
+      <span class="sb-count">3</span>
+    </div>
+    <div class="sb-link" onclick="go('compliance',this)">
+      <div class="sb-ic">✅</div><span class="sb-link-text">Compliance</span>
+    </div>
+
+    <div class="sb-group">Communication</div>
+    <div class="sb-link" onclick="go('messages',this)">
+      <div class="sb-ic">💬</div><span class="sb-link-text">Messages</span>
+      <span class="sb-count em">5</span>
+    </div>
+    <div class="sb-link" onclick="go('notices',this)">
+      <div class="sb-ic">📢</div><span class="sb-link-text">Announcements</span>
+    </div>
+
+    <div class="sb-group">Insights</div>
+    <div class="sb-link" onclick="go('analytics',this)">
+      <div class="sb-ic">📈</div><span class="sb-link-text">Analytics</span>
+    </div>
+    <div class="sb-link" onclick="go('attendance',this)">
+      <div class="sb-ic">🗓</div><span class="sb-link-text">Attendance</span>
+    </div>
+
+    <div class="sb-group deo-only">District Tools</div>
+    <div class="sb-link deo-only" onclick="go('deo-inspect',this)">
+      <div class="sb-ic">🔎</div><span class="sb-link-text">Inspection Reports</span>
+    </div>
+    <div class="sb-link deo-only" onclick="go('deo-analytics',this)">
+      <div class="sb-ic">📊</div><span class="sb-link-text">District Analytics</span>
+    </div>
+    <div class="sb-link deo-only" onclick="go('deo-notes',this)">
+      <div class="sb-ic">📝</div><span class="sb-link-text">Teacher Notes</span>
+    </div>
+    <div class="sb-link deo-only" onclick="go('deo-schedule',this)">
+      <div class="sb-ic">📅</div><span class="sb-link-text">Visit Schedule</span>
+    </div>
+    <div class="sb-link deo-only" onclick="go('deo-announce',this)">
+      <div class="sb-ic">📣</div><span class="sb-link-text">District Announcements</span>
+    </div>
+    <div class="sb-link deo-only" onclick="go('deo-compliance',this)">
+      <div class="sb-ic">📋</div><span class="sb-link-text">Compliance Tracker</span>
+    </div>
+
+    <div class="sb-group">System</div>
+    <div class="sb-link" onclick="go('settings',this)">
+      <div class="sb-ic">⚙</div><span class="sb-link-text">Settings</span>
+    </div>
+
+  </nav>
+
+  <div class="sb-foot">
+    <div class="sb-user">
+      <div class="sb-uav">JK</div>
+      <div>
+        <div class="sb-uname">James Kollie</div>
+        <div class="sb-urole">County Edu. Officer</div>
+      </div>
+      <div class="sb-chevron">›</div>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,42 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: students -->
+<div id="p-students" class="panel">
+      <div class="phead">
+        <div><div class="ph-t">Student Registry</div><div class="ph-s">142,000+ active students across all 15 counties</div></div>
+        <div class="ph-actions"><button class="btn btn-outline btn-sm">⬇️ Export</button><button class="btn btn-primary btn-sm" onclick="openM('m-add-stu')">➕ Register Student</button></div>
+      </div>
+      <div class="card" style="margin-bottom:14px;padding:14px 18px;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <input type="text" placeholder="🔍  Search by name or student ID…" style="flex:1;min-width:200px;">
+          <select style="width:160px;"><option>All Counties</option><option>Montserrado</option><option>Nimba</option><option>Bong</option></select>
+          <select style="width:145px;"><option>All Grades</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option><option>Grade 12</option></select>
+          <select style="width:145px;"><option>All Statuses</option><option>Active</option><option>Transfer</option><option>Flagged</option></select>
+          <button class="btn btn-primary btn-sm">Search</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tw">
+          <table>
+            <thead><tr><th>Student ID</th><th>Full Name</th><th>School</th><th>Grade</th><th>County</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><span class="chip-id">LR-2024-00841</span></td><td><strong>Martha J. Wolo</strong></td><td>C.D.B. King Elementary</td><td>Grade 8</td><td>Montserrado</td><td><span class="badge bg">Active</span></td><td>Mar 15</td><td><button class="btn btn-outline btn-xs" onclick="openM('m-stu')">👁 View</button></td></tr>
+              <tr><td><span class="chip-id">LR-2024-00842</span></td><td><strong>Emmanuel K. Boakai</strong></td><td>Nimba County High</td><td>Grade 10</td><td>Nimba</td><td><span class="chip-flag">⚠️ Flagged</span></td><td>Mar 10</td><td><button class="btn btn-red btn-xs" onclick="openM('m-stu')">Review</button></td></tr>
+              <tr><td><span class="chip-id">LR-2024-00785</span></td><td><strong>Fatu M. Kollie</strong></td><td>Margibi District School</td><td>Grade 9</td><td>Margibi</td><td><span class="badge bb">Transfer</span></td><td>Mar 12</td><td><button class="btn btn-outline btn-xs" onclick="openM('m-stu')">👁 View</button></td></tr>
+              <tr><td><span class="chip-id">LR-2023-00621</span></td><td><strong>David O. Freeman</strong></td><td>Bong County Grammar</td><td>Grade 11</td><td>Bong</td><td><span class="badge bg">Active</span></td><td>Feb 28</td><td><button class="btn btn-outline btn-xs" onclick="openM('m-stu')">👁 View</button></td></tr>
+              <tr><td><span class="chip-id">LR-2023-00440</span></td><td><strong>Grace T. Sumo</strong></td><td>Lofa Central High</td><td>Grade 12</td><td>Lofa</td><td><span class="badge bg">Active</span></td><td>Mar 1</td><td><button class="btn btn-outline btn-xs" onclick="openM('m-stu')">👁 View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>

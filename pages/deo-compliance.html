@@ -1,0 +1,141 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: deo-compliance -->
+<div id="p-deo-compliance" class="panel">
+      <div class="phead">
+        <div>
+          <div class="ph-t">Compliance Tracker</div>
+          <div class="ph-s">Granular submission status per school — Ganta District · Term 2, 2025</div>
+        </div>
+        <div class="ph-actions">
+          <button class="btn btn-outline btn-sm">⬇️ Export</button>
+          <button class="btn btn-primary btn-sm">📋 Send Reminder to All</button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="kpi kpi-em"><div class="kpi-top"><div class="kpi-icon-wrap">✅</div><div class="kpi-trend trend-up">↑ 2</div></div><div class="kpi-divider"></div><div class="kpi-num">9</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Fully Compliant</span></div></div>
+        <div class="kpi kpi-amber"><div class="kpi-top"><div class="kpi-icon-wrap">⚠️</div><div class="kpi-trend trend-flat">→</div></div><div class="kpi-divider"></div><div class="kpi-num">3</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Partially Compliant</span></div></div>
+        <div class="kpi kpi-red"><div class="kpi-top"><div class="kpi-icon-wrap">❌</div><div class="kpi-trend trend-down">↑ 1</div></div><div class="kpi-divider"></div><div class="kpi-num">2</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Non-Compliant</span></div></div>
+        <div class="kpi kpi-blue"><div class="kpi-top"><div class="kpi-icon-wrap">📅</div><div class="kpi-trend trend-flat">→</div></div><div class="kpi-divider"></div><div class="kpi-num">Mar 31</div><div class="kpi-bottom"><span class="kpi-dot"></span><span class="kpi-lbl">Next Deadline</span></div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="card-hd">
+          <div class="card-title"><span class="ct-pill">📋</span> Submission Matrix — All Schools in Ganta District</div>
+          <div style="display:flex;gap:6px;align-items:center;font-size:11px;color:var(--t4);">
+            <span style="background:var(--green-bg);color:var(--green);border:1px solid var(--green-b);padding:2px 7px;border-radius:4px;font-weight:700;">✅ Submitted</span>
+            <span style="background:var(--red-bg);color:var(--red);border:1px solid var(--red-b);padding:2px 7px;border-radius:4px;font-weight:700;">❌ Missing</span>
+            <span style="background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-b);padding:2px 7px;border-radius:4px;font-weight:700;">⏳ Late</span>
+          </div>
+        </div>
+        <div class="tw">
+          <table>
+            <thead>
+              <tr>
+                <th>School</th>
+                <th>Enrollment Data</th>
+                <th>Report Cards</th>
+                <th>Attendance Log</th>
+                <th>Teacher Credentials</th>
+                <th>Overall</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Nimba County High</strong></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span class="badge bg">100%</span></td>
+                <td><button class="btn btn-outline btn-xs">Details</button></td>
+              </tr>
+              <tr>
+                <td><strong>Ganta Mission School</strong></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span style="color:var(--red);font-weight:700;">❌</span></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span style="color:var(--amber);font-weight:700;">⏳</span></td>
+                <td><span class="badge ba">50%</span></td>
+                <td><button class="btn btn-amber btn-xs" onclick="showToast('Reminder sent to Ganta Mission School.','ok')">📨 Remind</button></td>
+              </tr>
+              <tr>
+                <td><strong>Saclepea Secondary</strong></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span style="color:var(--amber);font-weight:700;">⏳</span></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span class="badge ba">75%</span></td>
+                <td><button class="btn btn-amber btn-xs" onclick="showToast('Reminder sent to Saclepea Secondary.','ok')">📨 Remind</button></td>
+              </tr>
+              <tr>
+                <td><strong>Zoe Town Primary</strong></td>
+                <td><span style="color:var(--red);font-weight:700;">❌</span></td>
+                <td><span style="color:var(--red);font-weight:700;">❌</span></td>
+                <td><span style="color:var(--red);font-weight:700;">❌</span></td>
+                <td><span style="color:var(--red);font-weight:700;">❌</span></td>
+                <td><span class="badge br">0%</span></td>
+                <td><button class="btn btn-red btn-xs" onclick="showToast('Escalation sent to County CEO.','warn')">🚨 Escalate</button></td>
+              </tr>
+              <tr>
+                <td><strong>Tappita High School</strong></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span class="badge bg">100%</span></td>
+                <td><button class="btn btn-outline btn-xs">Details</button></td>
+              </tr>
+              <tr>
+                <td><strong>Belefanai District School</strong></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span style="color:var(--amber);font-weight:700;">⏳</span></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span style="color:var(--green);font-weight:700;">✅</span></td>
+                <td><span class="badge ba">75%</span></td>
+                <td><button class="btn btn-amber btn-xs" onclick="showToast('Reminder sent to Belefanai District School.','ok')">📨 Remind</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px;"><span class="ct-pill">📅</span> Upcoming Compliance Deadlines</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:var(--red-bg);border:1.5px solid var(--red-b);border-radius:var(--r);">
+            <div><div style="font-size:13px;font-weight:700;color:var(--red);">Term 2 Report Cards</div><div style="font-size:11.5px;color:var(--t3);margin-top:1px;">3 schools still missing</div></div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--red);">Mar 31, 2025</span>
+              <span class="badge br">Overdue</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:var(--amber-bg);border:1.5px solid var(--amber-b);border-radius:var(--r);">
+            <div><div style="font-size:13px;font-weight:700;color:var(--amber);">Attendance Reports — Term 2</div><div style="font-size:11.5px;color:var(--t3);margin-top:1px;">2 schools with incomplete logs</div></div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--amber);">Apr 5, 2025</span>
+              <span class="badge ba">14 days left</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 14px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);">
+            <div><div style="font-size:13px;font-weight:700;color:var(--t1);">Teacher Credential Renewals</div><div style="font-size:11.5px;color:var(--t3);margin-top:1px;">All teachers must renew by deadline</div></div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;color:var(--t3);">Apr 30, 2025</span>
+              <span class="badge bn">39 days left</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>

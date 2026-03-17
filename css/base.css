@@ -1,0 +1,75 @@
+/* ═══════════════════════════════════════════════════════════
+   SchoolMarshal v3  |  Design: Premium Dark Sidebar + Light
+   Palette: Deep Slate · Emerald · Warm White · Rich Accents
+   Voice: Authoritative, Trustworthy, Precise, Modern
+   ═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Brand */
+  --em:        #10B981;
+  --em-2:      #059669;
+  --em-3:      #047857;
+  --em-glow:   rgba(16,185,129,0.18);
+  --em-pale:   rgba(16,185,129,0.08);
+
+  /* Sidebar palette */
+  --s0:  #0C1520;
+  --s1:  #111D2E;
+  --s2:  #162236;
+  --s3:  #1C2D43;
+  --s4:  #243550;
+
+  /* Content surface */
+  --bg:       #F4F6F9;
+  --bg2:      #ECEEF2;
+  --surface:  #FFFFFF;
+  --border:   #E4E7EE;
+  --border2:  #D0D5E0;
+
+  /* Typography */
+  --t1: #0F1923;
+  --t2: #2D3748;
+  --t3: #5A6478;
+  --t4: #8B95A6;
+  --t5: #B0B9C8;
+
+  /* Status */
+  --green:   #059669;  --green-bg:   #ECFDF5;  --green-b:  #A7F3D0;
+  --red:     #DC2626;  --red-bg:     #FEF2F2;  --red-b:    #FECACA;
+  --amber:   #D97706;  --amber-bg:   #FFFBEB;  --amber-b:  #FDE68A;
+  --blue:    #2563EB;  --blue-bg:    #EFF6FF;  --blue-b:   #BFDBFE;
+  --violet:  #7C3AED;  --violet-bg:  #F5F3FF;  --violet-b: #DDD6FE;
+
+  /* Layout */
+  --sw: 260px;
+  --th: 64px;
+
+  /* Depth */
+  --d1: 0 1px 3px rgba(15,25,35,.06), 0 1px 2px rgba(15,25,35,.04);
+  --d2: 0 4px 16px rgba(15,25,35,.08), 0 2px 6px rgba(15,25,35,.05);
+  --d3: 0 12px 36px rgba(15,25,35,.12), 0 4px 10px rgba(15,25,35,.06);
+  --d4: 0 24px 64px rgba(15,25,35,.18), 0 8px 20px rgba(15,25,35,.10);
+
+  --r:    8px;
+  --r2:  12px;
+  --r3:  16px;
+  --r4:  22px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--t1);
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--em); }

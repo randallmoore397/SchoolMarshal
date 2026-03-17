@@ -1,0 +1,85 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: messages -->
+<div id="p-messages" class="panel">
+      <div class="phead">
+        <div><div class="ph-t">Communications</div><div class="ph-s">DEOs · Principals Association · Teachers Association · Schools</div></div>
+        <button class="btn btn-primary btn-sm" onclick="openM('m-compose')">✏️ Compose</button>
+      </div>
+      <div class="g57">
+        <div class="card" style="padding:16px;">
+          <div style="display:flex;gap:6px;margin-bottom:14px;">
+            <button class="btn btn-dark btn-sm" style="flex:1;justify-content:center;">📥 Inbox (5)</button>
+            <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center;">📤 Sent</button>
+          </div>
+          <div class="msg unread" onclick="showMsg()">
+            <div class="msg-av">PA</div>
+            <div style="flex:1;overflow:hidden;">
+              <div class="msg-from">Principals Association</div>
+              <div class="msg-subj">Term 2 Compliance — Extension</div>
+              <div class="msg-prev">Dear Officer Kollie, we request…</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+              <div class="msg-time">10:32</div>
+              <div class="msg-dot"></div>
+            </div>
+          </div>
+          <div class="msg unread" onclick="showMsg()">
+            <div class="msg-av">TA</div>
+            <div style="flex:1;overflow:hidden;">
+              <div class="msg-from">Teachers' Assoc. — Bong</div>
+              <div class="msg-subj">Credential Issue — 12 Members</div>
+              <div class="msg-prev">12 of our members have been flagged…</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;">
+              <div class="msg-time">Yest.</div>
+              <div class="msg-dot"></div>
+            </div>
+          </div>
+          <div class="msg" onclick="showMsg()">
+            <div class="msg-av">DE</div>
+            <div style="flex:1;overflow:hidden;">
+              <div class="msg-from">DEO — Nimba</div>
+              <div class="msg-subj">Q1 2025 Enrollment Report</div>
+              <div class="msg-prev">Attached is our Q1 enrollment report…</div>
+            </div>
+            <div class="msg-time">Mar 12</div>
+          </div>
+          <div class="msg" onclick="showMsg()">
+            <div class="msg-av">MO</div>
+            <div style="flex:1;overflow:hidden;">
+              <div class="msg-from">MOE National Office</div>
+              <div class="msg-subj">Updated WAEC 2025 Guidelines</div>
+              <div class="msg-prev">The Ministry issues updated guidelines…</div>
+            </div>
+            <div class="msg-time">Mar 10</div>
+          </div>
+          <div class="msg" onclick="showMsg()">
+            <div class="msg-av">SS</div>
+            <div style="flex:1;overflow:hidden;">
+              <div class="msg-from">School Safety Unit</div>
+              <div class="msg-subj">Annual Safety Inspection Schedule</div>
+              <div class="msg-prev">Please find the inspection schedule…</div>
+            </div>
+            <div class="msg-time">Mar 7</div>
+          </div>
+        </div>
+        <div class="card" id="msg-detail">
+          <div style="text-align:center;padding:56px 20px;color:var(--t4);">
+            <div style="font-size:46px;margin-bottom:12px;">💬</div>
+            <div style="font-size:15px;font-weight:700;color:var(--t3);">No message selected</div>
+            <div style="font-size:13px;margin-top:5px;">Click a message on the left to read it</div>
+          </div>
+        </div>
+      </div>
+    </div>

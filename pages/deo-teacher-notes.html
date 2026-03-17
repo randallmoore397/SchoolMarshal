@@ -1,0 +1,78 @@
+<!-- ⚠️  This file is an HTML fragment — it has no styles when opened directly.
+     Open index.html through Live Server instead.
+     This script auto-redirects you if you land here by mistake. -->
+<script>
+  if (typeof window.SM === 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+      document.body.style.cssText = 'margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;font-family:sans-serif;background:#F4F6F9;color:#0F1923;text-align:center;padding:24px;';
+      document.body.innerHTML = '<div style="font-size:48px">🏫</div><div style="font-size:20px;font-weight:700">SchoolMarshal</div><div style="font-size:14px;color:#5A6478;max-width:440px;line-height:1.7">This file is an <strong>HTML fragment</strong> — it needs to be loaded through <code style="background:#E4E7EE;padding:2px 6px;border-radius:4px">index.html</code>.<br><br>Open the project folder in <strong>VS Code</strong> and use <strong>Live Server</strong> to run the app correctly.</div><a href="../index.html" style="margin-top:8px;padding:10px 24px;background:#10B981;color:#fff;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px;">→ Open App</a>';
+    });
+  }
+</script>
+
+<!-- Panel: deo-teacher-notes -->
+<div id="p-deo-notes" class="panel">
+      <div class="phead">
+        <div>
+          <div class="ph-t">Teacher Performance Notes</div>
+          <div class="ph-s">Private observation log — visible only to you and your County CEO</div>
+        </div>
+        <div class="ph-actions">
+          <input type="text" placeholder="🔍 Search teacher…" style="width:200px;" oninput="filterTeacherNotes(this.value)">
+          <button class="btn btn-primary btn-sm" onclick="openM('m-add-note')">➕ Add Note</button>
+        </div>
+      </div>
+
+      <div class="alert alert-em">
+        <span class="alert-icon">🔒</span>
+        <div>These notes are <strong>private and confidential</strong>. They are visible only to you and your County Education Officer. Teachers cannot see their own notes.</div>
+      </div>
+
+      <div class="g2">
+        <div class="card" style="padding:14px;">
+          <div class="card-title" style="margin-bottom:12px;"><span class="ct-pill">👩‍🏫</span> Teachers in District</div>
+          <div id="teacher-list" style="display:flex;flex-direction:column;gap:4px;">
+            <div class="note-teacher-row on" onclick="selectTeacher(this,'Ms. A. Peabody','TEA-001284','C.D.B. King Elementary','Mathematics')">
+              <div style="width:36px;height:36px;border-radius:9px;background:var(--em-pale);border:1px solid rgba(16,185,129,.2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--em-2);flex-shrink:0;">AP</div>
+              <div style="flex:1;overflow:hidden;">
+                <div style="font-size:13px;font-weight:700;color:var(--t1);">Ms. A. Peabody</div>
+                <div style="font-size:11px;color:var(--t3);">C.D.B. King · Mathematics</div>
+              </div>
+              <span class="badge bem" style="font-size:10px;">3 notes</span>
+            </div>
+            <div class="note-teacher-row" onclick="selectTeacher(this,'Mr. J. Tarpeh','TEA-000920','Nimba County High','Science')">
+              <div style="width:36px;height:36px;border-radius:9px;background:var(--blue-bg);border:1px solid var(--blue-b);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--blue);flex-shrink:0;">JT</div>
+              <div style="flex:1;overflow:hidden;">
+                <div style="font-size:13px;font-weight:700;color:var(--t1);">Mr. J. Tarpeh</div>
+                <div style="font-size:11px;color:var(--t3);">Nimba High · Science</div>
+              </div>
+              <span class="badge bn" style="font-size:10px;">1 note</span>
+            </div>
+            <div class="note-teacher-row" onclick="selectTeacher(this,'Ms. G. Tarr','TEA-000714','Bong County Grammar','English')">
+              <div style="width:36px;height:36px;border-radius:9px;background:var(--amber-bg);border:1px solid var(--amber-b);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--amber);flex-shrink:0;">GT</div>
+              <div style="flex:1;overflow:hidden;">
+                <div style="font-size:13px;font-weight:700;color:var(--t1);">Ms. G. Tarr</div>
+                <div style="font-size:11px;color:var(--t3);">Bong Grammar · English</div>
+              </div>
+              <span class="badge bn" style="font-size:10px;">0 notes</span>
+            </div>
+            <div class="note-teacher-row" onclick="selectTeacher(this,'Mr. T. Konneh','TEA-001044','Ganta Mission','Social Studies')">
+              <div style="width:36px;height:36px;border-radius:9px;background:var(--violet-bg);border:1px solid var(--violet-b);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--violet);flex-shrink:0;">TK</div>
+              <div style="flex:1;overflow:hidden;">
+                <div style="font-size:13px;font-weight:700;color:var(--t1);">Mr. T. Konneh</div>
+                <div style="font-size:11px;color:var(--t3);">Ganta Mission · Social Studies</div>
+              </div>
+              <span class="badge bn" style="font-size:10px;">2 notes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="notes-detail-pane">
+          <div style="text-align:center;padding:56px 20px;color:var(--t4);">
+            <div style="font-size:44px;margin-bottom:12px;">📝</div>
+            <div style="font-size:15px;font-weight:700;color:var(--t3);">Select a teacher</div>
+            <div style="font-size:13px;margin-top:5px;">Click a teacher on the left to view or add notes</div>
+          </div>
+        </div>
+      </div>
+    </div>
